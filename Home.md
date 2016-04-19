@@ -12,6 +12,6 @@ To run serial:
 
     ../serialexec.py sim_class=Simulation.Simulation
 
-To run withcMPI:
+To run with MPI:
 
     mpiexec -n 4 ../withmpi.py sim_class=Simulation.Simulation
