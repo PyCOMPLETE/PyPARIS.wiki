@@ -2,7 +2,7 @@ PyPARIS provides **three different executables** to run simulations with differe
 
 1. To run in parallel without MPI (python multiprocessing):
 
-'''python
+```python
     ../multiprocexec.py -n 3 sim_class=Simulation.Simulation
 
 2. To run serial:
