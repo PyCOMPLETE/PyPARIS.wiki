@@ -1,6 +1,6 @@
 Welcome to the PyPARIS wiki!
 
-[[How to start your simaulation]]
+[[How to start your simulation]]
 
 Some syntax to have at hand. To run a basic example:
 
