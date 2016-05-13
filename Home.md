@@ -1,5 +1,7 @@
 Welcome to the PyPARIS wiki!
 
+[[How to start your simaulation]]
+
 Some syntax to have at hand. To run a basic example:
 
     cd test_ring_with_objects
