@@ -15,3 +15,5 @@ To run serial:
 To run with MPI:
 
     mpiexec -n 4 ../withmpi.py sim_class=Simulation.Simulation
+
+![]([[pictures/all_scans.png]])
