@@ -1,15 +1,13 @@
-Some syntax to have at hand. To run a basic example:
+PyPARIS provides three different executables to run simulations with different parallelization modes:     
 
-    cd test_ring_with_objects
-    
-To run in parallel without MPI (python multiprocessing):
+1. To run in parallel without MPI (python multiprocessing):
 
     ../multiprocexec.py -n 3 sim_class=Simulation.Simulation
 
-To run serial:
+2. To run serial:
 
     ../serialexec.py sim_class=Simulation.Simulation
 
-To run with MPI:
+3. To run with MPI:
 
     mpiexec -n 4 ../withmpi.py sim_class=Simulation.Simulation
