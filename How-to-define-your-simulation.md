@@ -1,17 +1,6 @@
+To define a simulation, the user needs to write a python module including a class which features all the methods described in the following prototype:
+
 ```python
-
-import sys, os
-BIN = os.path.expanduser("../../../")
-sys.path.append(BIN)
-BIN = os.path.expanduser("../../")
-sys.path.append(BIN)
-
-
-import communication_helpers as ch
-import numpy as np
-from scipy.constants import c
-import share_segments as shs
-
 
 class Simulation(object):
 	def __init__(self):
