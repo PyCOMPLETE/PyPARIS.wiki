@@ -9,9 +9,9 @@ class Simulation(object):
 		self.N_buffer_int_size = 450
 
 	def init_all(self):
-		# This function is executed by all nodes at the beginning of the simulation and it should be used to
-                # initialise the simulation.
-                # All the relevant data should be stored as members of this simulation object.
+		# This function is executed by all nodes at the beginning of the simulation 
+		# and it should be used to initialise the simulation.
+		# All the relevant data should be stored as members of this simulation object.
 
  
 
