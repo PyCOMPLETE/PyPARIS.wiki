@@ -22,7 +22,6 @@ class Simulation(object):
 		# This function is executed by only by the master node, after the init_all function. 
 		# It must return a list of pieces object to be fed to the ring of CPUs at the first 
 		# turn.
-
 		return pieces_to_be_treated
 
 	def init_worker(self):
