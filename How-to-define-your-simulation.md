@@ -9,7 +9,14 @@ class Simulation(object):
 		self.N_buffer_int_size = 450
 
 	def init_all(self):
-		# This function is executed by all nodes at the beginning of the simulation
+		# This function is executed by all nodes at the beginning of the simulation and it should be used to
+                # initialise the simulation.
+                # All the relevant data should be stored as members of this simulation object.
+
+ 
+
+
+
 
 		
 		# We suppose that all the object that cannot be slice parallelized are at the end of the ring
