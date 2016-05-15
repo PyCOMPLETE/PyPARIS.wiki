@@ -9,15 +9,8 @@ class Simulation(object):
 		self.N_buffer_int_size = 450
 
 	def init_all(self):
-		n_slices = 100
-		z_cut = 2.5e-9*c
-		
-		self.n_slices = n_slices
-		self.z_cut = z_cut
+		# This function is executed by all nodes at the beginning of the simulation
 
-		from LHC import LHC
-		self.machine = LHC(machine_configuration='Injection', n_segments=43, D_x=0., 
-						RF_at='end_of_transverse')
 		
 		# We suppose that all the object that cannot be slice parallelized are at the end of the ring
 		i_end_parallel = len(self.machine.one_turn_map)-1 #only RF is not parallelizable
