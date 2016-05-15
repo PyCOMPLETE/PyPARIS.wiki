@@ -13,30 +13,10 @@ class Simulation(object):
 		# and it should be used to initialise the simulation.
 		# All the relevant data and code should be stored as members of this simulation 
 		# object. 
-		# Each CPU can identify itself and get information about the entire ring of CPUs
+		# Each CPU can identify itself and get information about the ring of CPUs
 		# through the object self.ring_of_CPUs (e.g. self.ring_of_CPUs.myid, 
 		# self.ring_of_CPUs.N_nodes, self.ring_of_CPUs.I_am_the_master, 
 		# self.ring_of_CPUs.I_am_a_worker).
-
- 
-
-
-
-
-		
-		# We suppose that all the object that cannot be slice parallelized are at the end of the ring
-		i_end_parallel = len(self.machine.one_turn_map)-1 #only RF is not parallelizable
-
-		# split the machine
-		sharing = shs.ShareSegments(i_end_parallel, self.ring_of_CPUs.N_nodes)
-		myid = self.ring_of_CPUs.myid
-		i_start_part, i_end_part = sharing.my_part(myid)
-		self.mypart = self.machine.one_turn_map[i_start_part:i_end_part]
-		if self.ring_of_CPUs.I_am_a_worker:
-			print 'I am id=%d (worker) and my part is %d long'%(myid, len(self.mypart))
-		elif self.ring_of_CPUs.I_am_the_master:
-			self.non_parallel_part = self.machine.one_turn_map[i_end_parallel:]
-			print 'I am id=%d (master) and my part is %d long'%(myid, len(self.mypart))
 
 	def init_master(self):
 		
