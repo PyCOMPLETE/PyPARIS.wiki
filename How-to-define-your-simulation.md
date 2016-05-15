@@ -19,32 +19,9 @@ class Simulation(object):
 		# self.ring_of_CPUs.I_am_a_worker).
 
 	def init_master(self):
-		
-		# beam parameters
-		epsn_x  = 2.5e-6
-		epsn_y  = 3.5e-6
-		sigma_z = 0.05
-		intensity = 1e11
-		macroparticlenumber_track = 50000
-
-		# initialization bunch
-		bunch = self.machine.generate_6D_Gaussian_bunch_matched(
-			macroparticlenumber_track, intensity, epsn_x, epsn_y, sigma_z=sigma_z)
-		print 'Bunch initialized.'
-
-		# initial slicing
-		from PyHEADTAIL.particles.slicing import UniformBinSlicer
-		self.slicer = UniformBinSlicer(n_slices = self.n_slices, z_cuts=(-self.z_cut, self.z_cut))
-		
-		#slice for the first turn
-		slice_obj_list = bunch.extract_slices(self.slicer)
-
-		#prepare to save results
-		self.beam_x, self.beam_y, self.beam_z = [], [], []
-		self.sx, self.sy, self.sz = [], [], []
-		self.epsx, self.epsy, self.epsz = [], [], []
-
-		pieces_to_be_treated = slice_obj_list
+		# This function is executed by only by the master node, after the init_all function. 
+		# It must return a list of pieces object to be fed to the ring of CPUs at the first 
+		# turn.
 
 		return pieces_to_be_treated
 
