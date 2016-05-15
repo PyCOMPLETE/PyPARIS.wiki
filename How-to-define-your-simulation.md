@@ -11,7 +11,12 @@ class Simulation(object):
 	def init_all(self):
 		# This function is executed by all nodes at the beginning of the simulation 
 		# and it should be used to initialise the simulation.
-		# All the relevant data should be stored as members of this simulation object.
+		# All the relevant data and code should be stored as members of this simulation 
+		# object. 
+		# Each CPU can identify itself and get information about the entire ring of CPUs
+		# through the object self.ring_of_CPUs (e.g. self.ring_of_CPUs.myid, 
+		# self.ring_of_CPUs.N_nodes, self.ring_of_CPUs.I_am_the_master, 
+		# self.ring_of_CPUs.I_am_a_worker).
 
  
 
