@@ -1,4 +1,4 @@
-To define a simulation, the user needs to write a python module including a class which features all the methods described in the following prototype:
+To define a simulation to run with the ring of CPUs, the user needs to write simulation class. Each CPU will insatiate a separate instance of the class, and use it to preform the simulation according to the paradigm defined [[here]]. A prototype simulation is defined in the following, and examples can be found in the PyPARIS test folders.
 
 ```python
 
