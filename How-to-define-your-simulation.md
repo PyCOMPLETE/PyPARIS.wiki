@@ -23,9 +23,9 @@ class Simulation(object):
 		# self.ring_of_CPUs.I_am_a_worker).
 
 	def init_master(self):
-		# This function is executed by only by the master process, after the init_all function. 
-		# It must return a list of pieces object to be fed to the ring of CPUs at the first 
-		# turn.
+		# This function is executed by only by the master process, after the init_all 
+		# function. It must return a list of pieces object to be fed to the ring of CPUs 
+		# at the first turn.
 		return pieces_to_be_treated
 
 	def init_worker(self):
@@ -33,8 +33,9 @@ class Simulation(object):
 		# after the init_all function.
 
 	def treat_piece(self, piece):
-		# This function defines the task to be performed by each process when it receives
-		# a piece.(Most of the computational time of the simulation is spent here).
+		# This function defines the task to be performed by each process when it 
+		# receives a piece.
+		# (Most of the computational time of the simulation is spent here).
 
 	def finalize_turn_on_master(self, pieces_treated):
 		
