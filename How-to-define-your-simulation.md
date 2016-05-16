@@ -33,8 +33,8 @@ class Simulation(object):
 		# after the init_all function.
 
 	def treat_piece(self, piece):
-		for ele in self.mypart: 
-				ele.track(piece)
+		# This function defines the task to be performed by each process when it receives a piece.
+		# (Most of the computational time of the simulation is spent here).
 
 	def finalize_turn_on_master(self, pieces_treated):
 		
