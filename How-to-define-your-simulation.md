@@ -38,19 +38,12 @@ class Simulation(object):
 		# (Most of the computational time of the simulation is spent here).
 
 	def finalize_turn_on_master(self, pieces_treated):
-		
-		# re-merge bunch
-		bunch = sum(pieces_treated)
-
-		#finalize present turn (with non parallel part, e.g. synchrotron motion)
-		for ele in self.non_parallel_part:
-			ele.track(bunch)
-
-		#save results
-
-		# prepare next turn (re-slice)
-		new_pieces_to_be_treated = bunch.extract_slices(self.slicer)
-		orders_to_pass = []
+		# This functions executed on the master at the end of each turn, i.e. 
+		# when all pieces have gone through the complete ring of CPUs and have 
+		# been recollected by the master process. 
+		# At this point you can re-merge the pieces on the master process (e.g. 
+                # merge your slices) perform operations that need to be performed 
+                # collectively on your set of pieces
 
 		return orders_to_pass, new_pieces_to_be_treated
 
