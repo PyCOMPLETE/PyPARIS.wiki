@@ -45,7 +45,12 @@ class Simulation(object):
 		# merge your slices) and perform operations that need to be performed 
 		# collectively on your set of pieces (e.g. synchrotron motion).
 		# Then you can generate a new set of pieces to be treated (e.g. re-slice
-		# your bunch)
+		# your bunch), which needs to be returned by this function.
+		# Through this function you can broadcast messages ("orders") from the 
+		# master to all the other processes. These messages needs to be in the
+		# form of a list of strings and will be passed to the function 
+		# execute_orders_from_master, which is executed by all the other 
+		# processes.
 
 		return orders_to_pass, new_pieces_to_be_treated
 
