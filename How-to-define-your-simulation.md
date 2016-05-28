@@ -68,10 +68,19 @@ class Simulation(object):
 			
 
 	def piece_to_buffer(self, piece):
-		buf = ch.beam_2_buffer(piece)
+		# This function will be used to covert a piece object into a buffer (in 
+		# the form of an array of floats), which is then sent to the 
+		# destination process.
+ 		# In the case in which the object is a PyHEADTAIL beam, the converter
+ 		# is provided within PyPARIS in the communication_helpers module.
 		return buf
 
 	def buffer_to_piece(self, buf):
-		piece = ch.buffer_2_beam(buf)
+		# This function will be used to covert a buffer (in 
+		# the form of an array of floats) sent by anotther into a piece object
+		# to be used in the computation.
+ 		# In the case in which the object is a PyHEADTAIL beam, the converter
+ 		# is provided within PyPARIS in the communication_helpers module.
+
 		return piece
 ```
