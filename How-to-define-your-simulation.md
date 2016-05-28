@@ -43,9 +43,9 @@ class Simulation(object):
 		# been recollected by the master process. 
 		# At this point you can re-merge the pieces on the master process (e.g. 
 		# merge your slices) and perform operations that need to be performed 
-                # collectively on your set of pieces (e.g. synchrotron motion).
-                # Then you can generate a new set of pieces to be treated (e.g. re-slice
-                # your bunch)
+		# collectively on your set of pieces (e.g. synchrotron motion).
+		# Then you can generate a new set of pieces to be treated (e.g. re-slice
+		# your bunch)
 
 		return orders_to_pass, new_pieces_to_be_treated
 
