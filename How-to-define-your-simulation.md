@@ -38,12 +38,14 @@ class Simulation(object):
 		# (Most of the computational time of the simulation is spent here).
 
 	def finalize_turn_on_master(self, pieces_treated):
-		# This functions executed on the master at the end of each turn, i.e. 
+		# This function is executed on the master at the end of each turn, i.e. 
 		# when all pieces have gone through the complete ring of CPUs and have 
 		# been recollected by the master process. 
 		# At this point you can re-merge the pieces on the master process (e.g. 
-                # merge your slices) perform operations that need to be performed 
-                # collectively on your set of pieces
+		# merge your slices) and perform operations that need to be performed 
+                # collectively on your set of pieces (e.g. synchrotron motion).
+                # Then you can generate a new set of pieces to be treated (e.g. re-slice
+                # your bunch)
 
 		return orders_to_pass, new_pieces_to_be_treated
 
