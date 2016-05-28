@@ -56,13 +56,15 @@ class Simulation(object):
 
 
 	def execute_orders_from_master(self, orders_from_master):
-		# This function is executed 
+		# This function is executed by all processes at the end of each turn and 
+		# is supposed to execute the orders broadcasted by the master (see 
+		# function: finalize_turn_on_master).
 
 
-
-		
 	def finalize_simulation(self):
-		# save results
+		# This function is executed by the master process at the end of the 
+		# simulation. It can be used to save the results of the simulation or 
+		# for data post-processing.
 			
 
 	def piece_to_buffer(self, piece):
