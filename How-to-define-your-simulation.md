@@ -15,8 +15,8 @@ class Simulation(object):
 	def init_all(self):
 		# This function is executed by all nodes at the beginning of the simulation 
 		# and it should be used to initialise the simulation.
-		# All the relevant data and code should be stored as members of this simulation 
-		# object. 
+		# All the relevant data and code should be stored as members of this 
+		# simulation object. 
 		# Each CPU can identify itself and get information about the ring of CPUs
 		# through the object self.ring_of_CPUs (e.g. self.ring_of_CPUs.myid, 
 		# self.ring_of_CPUs.N_nodes, self.ring_of_CPUs.I_am_the_master, 
@@ -24,13 +24,13 @@ class Simulation(object):
 
 	def init_master(self):
 		# This function is executed by only by the master process, after the init_all 
-		# function. It must return a list of pieces object to be fed to the ring of CPUs 
-		# at the first turn.
+		# function. It must return a list of pieces object to be fed to the ring of 
+		# CPUs at the first turn.
 		return pieces_to_be_treated
 
 	def init_worker(self):
-		# This function is executed by all the worker processes (but not by the master), 
-		# after the init_all function.
+		# This function is executed by all the worker processes (but not by the  
+		# master), after the init_all function.
 
 	def treat_piece(self, piece):
 		# This function defines the task to be performed by each process when it 
