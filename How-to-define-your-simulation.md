@@ -23,18 +23,18 @@ class Simulation(object):
 		# self.ring_of_CPUs.I_am_the_master, self.ring_of_CPUs.I_am_a_worker).
 
 	def init_master(self):
-		# This function is executed by only by the master process, after the  
-		# init_all function. It must return a list of pieces object to be fed to 
-		# the ring of CPUs at the first turn.
+		# This function is executed by the master process only, after the  
+		# init_all function. It must return a list of pieces object (e.g. bunch
+		# slices) to be fed to the ring of CPUs at the first turn.
 		return pieces_to_be_treated
 
 	def init_worker(self):
-		# This function is executed by all the worker processes (but not by the  
+		# This function is executed by all the worker processes (and not by the  
 		# master), after the init_all function.
 
 	def treat_piece(self, piece):
 		# This function defines the task to be performed by each process when it 
-		# receives a piece.(Most of the computational time of the simulation is 
+		# receives a piece. (Most of the computational time of the simulation is 
 		# most likely spent here).
 
 	def finalize_turn_on_master(self, pieces_treated):
@@ -77,8 +77,8 @@ class Simulation(object):
 
 	def buffer_to_piece(self, buf):
 		# This function will be used to covert a buffer (in 
-		# the form of an array of floats) sent by anotther into a piece object
-		# to be used in the computation.
+		# the form of an array of floats) sent by another process into a piece 
+		# object to be used in the computation.
  		# In the case in which the object is a PyHEADTAIL beam, the converter
  		# is provided within PyPARIS in the communication_helpers module.
 
