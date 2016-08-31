@@ -1,4 +1,4 @@
-To define a simulation to run with the PyPARIS ring of CPUs, the user needs to write simulation class. Each CPU will insatiate a separate instance of the class, and use it to preform the simulation according to the paradigm defined [[here]]. 
+To define a simulation to run with the PyPARIS ring of CPUs, the user needs to write a simulation class. Each CPU will insatiate a separate instance of the class, and use it to preform the simulation according to the paradigm defined [[here]]. 
 
 PyPARIS will add to the object a member called ring_of_CPUs, which carries the information about the multiprocess structure and allows each process to identify itself. 
 
