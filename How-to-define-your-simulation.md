@@ -19,7 +19,7 @@ class Simulation(object):
 		# simulation object. 
 		# Each CPU can identify itself and get information about the ring of CPUs
 		# through the object self.ring_of_CPUs that is automatically attached by 
-                # PyPARIS (e.g. self.ring_of_CPUs.myid, self.ring_of_CPUs.N_nodes,  
+		# PyPARIS (e.g. self.ring_of_CPUs.myid, self.ring_of_CPUs.N_nodes,  
 		# self.ring_of_CPUs.I_am_the_master, self.ring_of_CPUs.I_am_a_worker).
 
 	def init_master(self):
