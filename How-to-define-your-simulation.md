@@ -18,9 +18,9 @@ class Simulation(object):
 		# All the relevant data and code should be stored as members of this 
 		# simulation object. 
 		# Each CPU can identify itself and get information about the ring of CPUs
-		# through the object self.ring_of_CPUs (e.g. self.ring_of_CPUs.myid, 
-		# self.ring_of_CPUs.N_nodes, self.ring_of_CPUs.I_am_the_master, 
-		# self.ring_of_CPUs.I_am_a_worker).
+		# through the object self.ring_of_CPUs that is automatically attached by 
+                # PyPARIS (e.g. self.ring_of_CPUs.myid, self.ring_of_CPUs.N_nodes,  
+		# self.ring_of_CPUs.I_am_the_master, self.ring_of_CPUs.I_am_a_worker).
 
 	def init_master(self):
 		# This function is executed by only by the master process, after the  
