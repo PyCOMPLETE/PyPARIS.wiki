@@ -1,4 +1,4 @@
-The Python Parallel Ring Simulator (PyPARIS) is a python tool which allow to perform intensive computing tasks using a **set of CPUs logically arranged in a ring structure**. It can be used in combination with the [PyECLOUD](https://github.com/PyCOMPLETE/PyECLOUD) and [PyHEADTAIL](https://github.com/PyCOMPLETE/PyHEADTAIL) codes for the simulation of **e-cloud effects on accelerator beam dynamics**.
+The Python Parallel Ring Simulator (PyPARIS) is a python tool which allows to perform intensive computing tasks using a **set of CPUs logically arranged in a ring structure**. It can be used in combination with the [PyECLOUD](https://github.com/PyCOMPLETE/PyECLOUD) and [PyHEADTAIL](https://github.com/PyCOMPLETE/PyHEADTAIL) codes for the simulation of **e-cloud effects on accelerator beam dynamics**.
 
 A description of the tool and of its usage is available [here](http://indico.cern.ch/event/547910/).
 
