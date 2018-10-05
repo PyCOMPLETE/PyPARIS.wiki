@@ -3,7 +3,7 @@ The Python Parallel Ring Simulator (PyPARIS) is a python tool which allows to pe
 A description of the tool and of its usage is available [here](http://indico.cern.ch/event/547910/).
 
 The simulation to be performed is completely arbitrary and can be defined by writing a **Simulation Class** according to the template provided in the section:
- *  [[How to define your simulation]] 
+ *  [[How to define your simulation (single bunch)]] 
 
 Two **different implementations** are available, which use different libraries for the parallelisation (MPI and python multiprocessing). They can be exchanged at the moment of running the simulation, without needing any change on the Simulation Class, as described in the section:
  *  [[How to start your simulation]]
