@@ -19,9 +19,16 @@ class Simulation(object):
         self.N_pieces_per_transfer = 300
         
 
-    def init_all(self):
-        # ...arbitrary code...
-        pass
+    def init_all(self): 
+        # Executed on all cores at the beginning of the simulation
+        #  - Generate the portion of the machine to be 
+        #    simulated by the specific core.
+        #  - Insert and initialize the e-cloud elements
+        #  - At end-ring: prepare for global bunch operations
+        if self.ring_of_CPUs.I_am_at_end_ring:    
+            self.non_parallel_part=\
+                 self.machine.one_turn_map[-n_non_sliceable:]
+
             
     def init_master(self):
         # ...arbitrary code...
