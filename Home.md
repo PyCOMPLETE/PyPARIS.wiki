@@ -4,7 +4,7 @@ A description of the tool and of its usage is available [here](http://indico.cer
 
 The simulation to be performed is completely arbitrary and can be defined by writing a **Simulation Class** according to the template provided in the section:
  *  [[How to define your simulation (single bunch)]] 
- *  [[How to define your simulation (multi bunch)]] 
+ *  [[How to define your simulation (multibunch)]] 
 
 Two **different implementations** are available, which use different libraries for the parallelisation (MPI and python multiprocessing). They can be exchanged at the moment of running the simulation, without needing any change on the Simulation Class, as described in the section:
  *  [[How to start your simulation]]
