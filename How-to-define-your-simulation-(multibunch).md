@@ -8,6 +8,7 @@ A prototype simulation class is defined in the following, and examples can be fo
 ```python
 
 class Simulation(object):
+    
     def __init__(self):
         self.N_turns = 5000
         self.N_buffer_float_size = 10000000
@@ -18,7 +19,6 @@ class Simulation(object):
         self.z_cut_slicing = 3*sigma_z_bunch
         self.N_pieces_per_transfer = 300
         
-
     def init_all(self): 
         # Executed on all cores at the beginning of the simulation
         #  - Generate the portion of the machine to be 
@@ -28,48 +28,40 @@ class Simulation(object):
         if self.ring_of_CPUs.I_am_at_end_ring:    
             self.non_parallel_part=\
                  self.machine.one_turn_map[-n_non_sliceable:]
-
             
     def init_master(self):
         # ...arbitrary code...
         return list_bunches
-
 
     def init_master(self): 
         # Executed on the “master”, i.e. first core of first ring:
         #  - Initialize the queue with the bunches to be simulated
         return list_bunches 
 
-
     def init_start_ring(self): 
         # Executed at each core that is at the start of a ring:
         #  - Prepare bunch monitor
         self.bunch_monitor = ...                             
-
 
     def perform_bunch_operations_at_start_ring(self, bunch): 
         # Executed at each turn by cores at the start of each
         # ring:
         #  - Save bunch momenta
 
-
     def slice_bunch_at_start_ring(self, bunch): 
         # Executed by cores at the start of each ring:
         #  - Pop a bunch and slice it
         return list_slices 
-
 
     def treat_piece(self, slice): 
         # Executed by all cores:
         #  - Simulate the interaction of a slice with the
         #    assigned part of the ring
   
-
     def merge_slices_at_end_ring(self, list_slices): 
         # Executed by cores at the end of each ring:
         #  - Merge the slices back into a single bunch object
         return bunch 
-
 
     def perform_bunch_operations_at_end_ring(self, bunch): 
         # Executed by cores at the end of each ring:
@@ -77,11 +69,9 @@ class Simulation(object):
         #    the bunch (e.g. lumped longitudinal tracking,
         #    bunch-by-bunch feedback)
 
-
     def piece_to_buffer(self, bunch):
         # Transform a bunch object into a float buffer for MPI 
         # communication.
-
 
     def buffer_to_piece(self, buffer):
         # Transform a float buffer from MPI communication 
