@@ -34,32 +34,47 @@ class Simulation(object):
         # ...arbitrary code...
         return list_bunches
 
-    def init_start_ring(self):
-        # ...arbitrary code...
-        pass
+    def init_master(self): 
+        # Executed on the “master”, i.e. first core of first ring:
+        #  - Initialize the queue with the bunches to be simulated
+        return list_bunches 
 
-    def perform_bunch_operations_at_start_ring(self, bunch):
-        # ...arbitrary code...
-        pass 
+    def init_start_ring(self): 
+        # Executed at each core that is at the start of a ring:
+        #  - Prepare bunch monitor
+        self.bunch_monitor = ...                             
 
-    def slice_bunch_at_start_ring(self, bunch):
-        # ...arbitrary code...
-        return list_slices
+    def perform_bunch_operations_at_start_ring(self, bunch): 
+        # Executed at each turn by cores at the start of each
+        # ring:
+        #  - Save bunch momenta
 
-    def treat_piece(self, piece):
-        # ...arbitrary code...
-        pass
-        
-    def merge_slices_at_end_ring(self, list_slices):
-        # ...arbitrary code...
-        return bunch
+    def slice_bunch_at_start_ring(self, bunch): 
+        # Executed by cores at the start of each ring:
+        #  - Pop a bunch and slice it
+        return list_slices 
 
-    def perform_bunch_operations_at_end_ring(self, bunch):
-        # ...arbitrary code...
+    def treat_piece(self, slice): 
+        # Executed by all cores:
+        #  - Simulate the interaction of a slice with the
+        #    assigned part of the ring
+  
+    def merge_slices_at_end_ring(self, list_slices): 
+        # Executed by cores at the end of each ring:
+        #  - Merge the slices back into a single bunch object
+        return bunch 
 
-    def piece_to_buffer(self, piece):
-        # ...arbitrary code...
+    def perform_bunch_operations_at_end_ring(self, bunch): 
+        # Executed by cores at the end of each ring:
+        #  - Physics that needs to be performed globally on
+        #    the bunch (e.g. lumped longitudinal tracking,
+        #    bunch-by-bunch feedback)
 
-    def buffer_to_piece(self, buf):
-        # ...arbitrary code...
+    def piece_to_buffer(self, bunch):
+        # Transform a bunch object into a float buffer for MPI 
+        # communication.
+
+    def buffer_to_piece(self, buffer):
+        # Transform a float buffer from MPI communication 
+        # into a bunch object
 ```
