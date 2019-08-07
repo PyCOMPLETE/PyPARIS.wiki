@@ -18,8 +18,15 @@ class Simulation(object):
         self.n_slices_per_bunch = 200
         self.z_cut_slicing = 3*sigma_z_bunch
         self.N_pieces_per_transfer = 300
+
+    def pre_init_master(self):
+        # Optional
+        # Executed on the master at the very beginning of the simulation.
+        # Returns a list of strings which is broadcast to all nodes 
+        # and passed to init_all as "from_master"
+        return list_of_strings
         
-    def init_all(self): 
+    def init_all(self, from_master): 
         # Executed on all cores at the beginning of the simulation
         #  - Generate the portion of the machine to be 
         #    simulated by the specific core.
